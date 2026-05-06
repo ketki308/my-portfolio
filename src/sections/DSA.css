@@ -1,0 +1,79 @@
+.dsa-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  max-width: 700px;
+}
+
+.dsa-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.dsa-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--platform-color);
+}
+.dsa-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--platform-color);
+}
+
+.dsa-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.dsa-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--platform-color);
+}
+.dsa-card-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  flex: 1;
+}
+.dsa-card-header a {
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+.dsa-card-header a:hover { color: var(--accent); }
+
+.dsa-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.dsa-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.dsa-value {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.dsa-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 768px) {
+  .dsa-grid { grid-template-columns: 1fr; }
+}
